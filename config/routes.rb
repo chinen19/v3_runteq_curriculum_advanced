@@ -1,13 +1,12 @@
 Rails.application.routes.draw do
-  namespace :admin do
-    namespace :articles do
-    end
-  end
+
+  # 開発環境用のルーティング
   if Rails.env.development?
     get '/login_as/:user_id', to: 'development/sessions#login_as'
     mount LetterOpenerWeb::Engine, at: '/letter_opener'
   end
 
+  # 管理画面のルーティング（続き）
   namespace :admin do
     namespace :login do
       resource :identifier, only: %i[show create]
@@ -32,8 +31,10 @@ Rails.application.routes.draw do
     end
   end
 
+  # 管理画面トップへのリダイレクト
   get '/admin' => redirect('/admin/login/identifier')
 
+  # 記事関連のワイルドカードルーティングは最後に配置
   get '/tags/:tag_slug', as: :tag, to: 'articles#index'
   get '/authors/:author_slug', as: :author, to: 'articles#index'
   get '/:category_slug', as: :category, to: 'articles#index'
