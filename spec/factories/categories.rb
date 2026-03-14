@@ -18,6 +18,9 @@
 
 FactoryBot.define do
   factory :category do
-    
+    type { 'Category' }  # この行を追加
+    name { 'テストカテゴリー' }
+    slug { 'test-category' }
+    description { 'テスト用のカテゴリーです' }
   end
 end

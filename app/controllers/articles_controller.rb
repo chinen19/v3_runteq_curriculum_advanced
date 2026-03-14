@@ -19,10 +19,25 @@ class ArticlesController < ApplicationController
     @articles = @articles.new_arrivals.page(params[:page]).per(20)
   end
 
-  def show
-    @category = Category.find_by!(slug: params[:category_slug])
+ def show
+  puts "========== ArticlesController#show DEBUG =========="
+  puts "params[:article_slug] = #{params[:article_slug].inspect}"
+  puts "params[:category_slug] = #{params[:category_slug].inspect}"
+  puts "params[:format] = #{params[:format].inspect}"
+  puts "params全体 = #{params.inspect}"
+  puts "Request URL = #{request.url}"
+  puts "Request Referer = #{request.referer}"
+  puts "==================================================="
+
+  @category = Category.find_by(slug: params[:category_slug])
+
+  if @category.present?
     @article = @category.articles.find_by!(slug: params[:article_slug])
+  else
+    @article = Article.find_by!(slug: params[:article_slug])
+    @category = @article.category if @article
   end
+end
 
   private
 

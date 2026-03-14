@@ -1,5 +1,9 @@
 ruby:
   medium = local_assigns[:medium]
 
-.media-image
-  = image_tag medium.image_url(:lg)
+- if medium.attachment.attached?
+  .media-image
+    = image_tag medium.attachment, class: 'img-fluid'
+- else
+  .alert.alert-warning
+    | 画像が添付されていません
