@@ -5,15 +5,19 @@ class Admin::Articles::PublishesController < ApplicationController
 
   def update
     @article.published_at = Time.current unless @article.published_at?
-    @article.state = :published
+    @article.adjust_state
 
     if @article.valid?
       Article.transaction do
         @article.body = @article.build_body(self)
-        @article.save!
-      end
+        @article.save! 
+      end 
 
-      flash[:notice] = '記事を公開しました'
+      flash[:notice] = if @article.published?
+                   '記事を公開しました'
+                 else
+                   '記事を公開待ちにしました'
+                 end
 
       redirect_to edit_admin_article_path(@article.uuid)
     else

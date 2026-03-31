@@ -34,13 +34,15 @@ class Admin::ArticlesController < ApplicationController
   def update
     authorize(@article)
 
-    if @article.update(article_params)
+    @article.assign_attributes(article_params)  # ① フォームの値を受け取る
+    @article.adjust_state                       # ② ステータスを調整
+    if @article.save                            # ③ 保存できたか確認
       flash[:notice] = '更新しました'
       redirect_to edit_admin_article_path(@article.uuid)
     else
       render :edit
     end
-  end
+end
 
   def destroy
     authorize(@article)
