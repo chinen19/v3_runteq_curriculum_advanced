@@ -21,3 +21,9 @@
 
 ja:
   hello: "Hello world"
+  enums:
+    article:
+      state:
+        draft: "下書き"
+        published: "公開"
+        publish_wait: "公開待ち"
