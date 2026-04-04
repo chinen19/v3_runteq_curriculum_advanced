@@ -19,25 +19,25 @@ class ArticlesController < ApplicationController
     @articles = @articles.new_arrivals.page(params[:page]).per(20)
   end
 
- def show
-  puts "========== ArticlesController#show DEBUG =========="
-  puts "params[:article_slug] = #{params[:article_slug].inspect}"
-  puts "params[:category_slug] = #{params[:category_slug].inspect}"
-  puts "params[:format] = #{params[:format].inspect}"
-  puts "params全体 = #{params.inspect}"
-  puts "Request URL = #{request.url}"
-  puts "Request Referer = #{request.referer}"
-  puts "==================================================="
+  def show
+    Rails.logger.debug '========== ArticlesController#show DEBUG =========='
+    Rails.logger.debug { "params[:article_slug] = #{params[:article_slug].inspect}" }
+    Rails.logger.debug { "params[:category_slug] = #{params[:category_slug].inspect}" }
+    Rails.logger.debug { "params[:format] = #{params[:format].inspect}" }
+    Rails.logger.debug { "params全体 = #{params.inspect}" }
+    Rails.logger.debug { "Request URL = #{request.url}" }
+    Rails.logger.debug { "Request Referer = #{request.referer}" }
+    Rails.logger.debug '==================================================='
 
-  @category = Category.find_by(slug: params[:category_slug])
+    @category = Category.find_by(slug: params[:category_slug])
 
-  if @category.present?
-    @article = @category.articles.find_by!(slug: params[:article_slug])
-  else
-    @article = Article.find_by!(slug: params[:article_slug])
-    @category = @article.category if @article
+    if @category.present?
+      @article = @category.articles.find_by!(slug: params[:article_slug])
+    else
+      @article = Article.find_by!(slug: params[:article_slug])
+      @category = @article.category if @article
+    end
   end
-end
 
   private
 
@@ -54,5 +54,10 @@ end
   def set_category
     @category = Category.find_by!(slug: params[:category_slug])
     @title = @category.name
+  end
+
+  def search_params
+    # フォームからのパラメータを受け取る
+    params.fetch(:q, {}).permit(:keyword)
   end
 end

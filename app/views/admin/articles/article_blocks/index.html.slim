@@ -7,3 +7,14 @@ ruby:
     level += 1
   = render 'admin/articles/article_blocks/article_block', article: @article, article_blocks: @article_blocks, article_block: article_block
   = render 'admin/articles/article_blocks/insert_block', article: @article, level: level
+
+= form_with model: @search_articles_form, scope: :q, url: admin_articles_path, method: :get, html: { class: 'form-inline' } do |f|
+            => f.select :category_id, Category.pluck(:name, :id)  , { include_blank: true }, class: 'form-control'
+            => f.select :author_id, Author.pluck(:name, :id) , { include_blank: true }, class: 'form-control'
+            => f.select :tag_id, Tag.pluck(:name, :id) , { include_blank: true }, class: 'form-control'
+            .input-group
+              = f.search_field :title, class: 'form-control', placeholder: 'タイトル'
+            .input-group
+              = f.search_field :body, class: 'form-control', placeholder: "本文"
+              span.input-group-btn
+                = f.submit '検索', class: %w[btn btn-default btn-flat]

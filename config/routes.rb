@@ -31,6 +31,12 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :posts do
+    collection do
+      get :search
+    end
+  end
+
   # 管理画面トップへのリダイレクト
   get '/admin' => redirect('/admin/login/identifier')
 

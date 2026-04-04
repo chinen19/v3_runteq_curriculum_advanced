@@ -39,7 +39,7 @@ class Article < ApplicationRecord
 
   has_one_attached :eye_catch
 
-  enum state: { draft: 0, published: 1 }
+  enum state: { draft: 0, published: 1, publish_wait: 2 }
 
   validates :slug, slug_format: true, uniqueness: true, length: { maximum: 255 }, allow_blank: true
   validates :title, presence: true, uniqueness: true, length: { maximum: 255 }
@@ -63,6 +63,16 @@ class Article < ApplicationRecord
   scope :new_arrivals, -> { viewable.order(published_at: :desc) }
   scope :by_category, ->(category_id) { where(category_id: category_id) }
   scope :title_contain, ->(word) { where('title LIKE ?', "%#{word}%") }
+  scope :by_state, ->(state) { where(state: state) }
+  scope :by_tag, ->(tag_id) { joins(:tags).where(article_tags: { tag_id: tag_id }) }
+  scope :by_author, ->(author_id) { where(author_id: author_id) }
+  scope :body_contain, ->(word) { joins(:sentences).merge(where('sentences.body LIKE ?', "%#{word}%")) }
+  scope :search_by_keyword, lambda { |keyword|
+    where('title LIKE ? OR content LIKE ?', "%#{keyword}%", "%#{keyword}%")
+  }
+  scope :with_drafts, -> { all }
+  scope :published_only, -> { where(status: :published) }
+  attribute :keyword, :string
 
   def build_body(controller)
     result = ''
@@ -70,7 +80,7 @@ class Article < ApplicationRecord
     article_blocks.each do |article_block|
       result << if article_block.sentence?
                   sentence = article_block.blockable
-                  sentence.body
+                  sentence.body ||= ''
                 elsif article_block.medium?
                   medium = ActiveDecorator::Decorator.instance.decorate(article_block.blockable)
                   controller.render_to_string("shared/_media_#{medium.media_type}", locals: { medium: medium }, layout: false)
@@ -83,11 +93,50 @@ class Article < ApplicationRecord
     result
   end
 
+  def self.states_i18n
+    {
+      'draft' => '下書き',
+      'published' => '公開',
+      'publish_wait' => '公開待ち'
+    }
+  end
+
   def next_article
     @next_article ||= Article.viewable.order(published_at: :asc).find_by('published_at > ?', published_at)
   end
 
   def prev_article
     @prev_article ||= Article.viewable.order(published_at: :desc).find_by('published_at < ?', published_at)
+  end
+
+  def search
+    scope = Article.all
+    scope = scope.search_by_keyword(keyword) if keyword.present?
+    scope
+  end
+
+  def publish
+    assign_publish_state
+  end
+
+  def adjust_state
+    return if draft?
+    assign_publish_state
+  end
+
+  def publishable?
+    return false if published_at.nil?
+
+    Time.current >= published_at
+  end
+
+  private
+
+  def assign_publish_state
+    self.state = if publishable?
+                   :published
+                 else
+                   :publish_wait
+                 end
   end
 end
