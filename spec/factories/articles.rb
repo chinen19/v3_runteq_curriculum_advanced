@@ -38,12 +38,44 @@ FactoryBot.define do
   end
 
   trait :future do
-    published_at { 1.day.from_now }
-    state { :publish_wait }
+    state { :published }
+    published_at { 1.hour.from_now }
   end
 
   trait :past do
-    published_at { DateTime.now.ago(1.hours) }
+    published_at { 1.hour.ago }
     state { :published }
+  end
+
+  trait :with_author do
+    transient do
+      sequence(:author_name) { |n| "test_author_name_#{n}" }
+      sequence(:tag_slug) { |n| "test_author_slug_#{n}" }
+    end
+
+    after(:build) do |article, evaluator|
+      article.author = build(:author, name: evaluator.author_name, slug: evaluator.tag_slug)
+    end
+  end
+
+  trait :with_tag do
+    transient do
+      sequence(:tag_name) { |n| "test_tag_name_#{n}" }
+      sequence(:tag_slug) { |n| "test_tag_slug_#{n}" }
+    end
+
+    after(:build) do |article, evaluator|
+      article.tags << build(:tag, name: evaluator.tag_name, slug: evaluator.tag_slug)
+    end
+  end
+
+  trait :with_sentence do
+    transient do
+      sequence(:sentence_body) { |n| "test_body_#{n}" }
+    end
+
+    after(:build) do |article, evaluator|
+      article.sentences << create(:sentence, body: evaluator.sentence_body)
+    end
   end
 end

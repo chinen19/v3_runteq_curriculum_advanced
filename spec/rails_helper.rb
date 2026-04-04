@@ -67,7 +67,7 @@ RSpec.configure do |config|
   # spec/support/ 配下のモジュールを読み込む
   config.include LoginMacros
 
-    if ENV['CODEBUILD_BUILD_ID']
+  if ENV['CODEBUILD_BUILD_ID']
     config.before(:each, type: :system) do
       driven_by :ci_headless_chrome
     end
@@ -81,3 +81,4 @@ RSpec.configure do |config|
     end
   end
 end
+

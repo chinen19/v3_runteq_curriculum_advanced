@@ -10,6 +10,15 @@ ja:
         password_confirmation: 'パスワード再入力'
         role: '役割'
         created_at: '登録日'
+        title: 'タイトル'
+        slug: 'スラッグ'
+      article:
+        description: '概要'
+        eye_catch: 'アイキャッチ'
+        category: 'カテゴリー'
+        tag: 'タグ'
+        author: '著者'
+        published_at: '公開日'
       invitation:
         id: 'ID'
         name: '名前'
@@ -34,17 +43,12 @@ ja:
         description: 'プロフィール'
         avatar: 'アバター'
         created_at: '作成日'
+    enums:
       article:
-        id: 'ID'
-        title: 'タイトル'
-        slug: 'スラッグ'
-        state: '状態'
-        description: '概要'
-        eye_catch: 'アイキャッチ'
-        category: 'カテゴリー'
-        tag: 'タグ'
-        author: '著者'
-        published_at: '公開日'
+        state:
+          draft: '下書き'
+          published: '公開済み'
+          publish_wait: '公開待ち'
     errors:
       models:
         user:
