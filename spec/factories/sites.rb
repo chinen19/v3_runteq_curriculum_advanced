@@ -12,6 +12,8 @@
 
 FactoryBot.define do
   factory :site do
-    
+    name { 'Test Site' }
+    subtitle { 'A test site' }
+    description { 'This is a test site for testing purposes' }
   end
 end

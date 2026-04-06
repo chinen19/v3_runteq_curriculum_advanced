@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'AdminArticles', type: :system do
   let(:admin) { create :user, :admin }
+  let!(:site) { create :site }
   let(:draft_article) { create :article, :draft }
   let(:future_article) { create :article, :future }
   let(:past_article) { create :article, :past }
