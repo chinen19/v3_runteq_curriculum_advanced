@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'AdminArticlesPreview', type: :system do
   let(:admin) { create :user, :admin }
+  let!(:site) { create :site }
   before do
     login(admin)
   end
