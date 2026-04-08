@@ -57,6 +57,7 @@ RSpec.describe 'AdminArticlesEyecatch', type: :system do
     context 'アイキャッチ画像を「右寄せ」に設定した場合' do
       it 'アイキャッチが「右寄せ」で表示される' do
         skip 'ImageMagick/GraphicsMagick not installed' unless system('which convert > /dev/null 2>&1') || system('which gm > /dev/null 2>&1')
+        
         attach_file 'article[eye_catch]', "#{Rails.root}/spec/fixtures/images/runteq_man.png"
         choose '右寄せ'
         click_button '更新する'
