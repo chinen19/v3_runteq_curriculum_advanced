@@ -38,12 +38,12 @@ FactoryBot.define do
   end
 
   trait :future do
-    published_at { Time.current.since(1.hours) }
+    published_at { Time.current.since(1.hour) }
     state { :publish_wait }
   end
 
   trait :past do
-    published_at { DateTime.now.ago(1.hours) }
+    published_at { DateTime.now.ago(1.hour) }
     state { :published }
   end
 

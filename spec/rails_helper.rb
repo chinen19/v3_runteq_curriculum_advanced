@@ -64,15 +64,25 @@ RSpec.configure do |config|
   # FactoryBotの省略
   config.include FactoryBot::Syntax::Methods
 
+  # FactoryBotのsequenceをリセット
+  config.before(:each) do
+    FactoryBot.reload
+  end
+
   # spec/support/ 配下のモジュールを読み込む
   config.include LoginMacros
 
+  # System specではトランザクショナルフィクスチャを無効化
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
+
   if ENV['CODEBUILD_BUILD_ID']
-    config.before(:each, type: :system) do
+    config.before(:each, type: :system, js: true) do
       driven_by :ci_headless_chrome
     end
   else
-    config.before(:each, type: :system) do
+    config.before(:each, type: :system, js: true) do
       driven_by :remote_chrome
       Capybara.server_host = IPSocket.getaddress(Socket.gethostname)
       Capybara.server_port = 4444

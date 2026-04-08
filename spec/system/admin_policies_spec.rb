@@ -4,10 +4,9 @@ RSpec.describe 'AdminPolicies', type: :system do
   let(:writer) { create(:user, :writer) }
   let(:editor) { create(:user, :editor) }
   let(:admin) { create(:user, :admin) }
-  let!(:site) { create :site }
-  let!(:category) { create :category }
-  let!(:tag) { create :tag }
-  let!(:author) { create :author }
+  let(:category) { create :category }
+  let(:tag) { create :tag }
+  let(:author) { create :author }
 
   before do
     # avoid Capybara::NotSupportedByDriverError to use page.status_code
@@ -85,6 +84,9 @@ RSpec.describe 'AdminPolicies', type: :system do
 
   describe '編集者のアクセス権限' do
     before do
+      category # ensure category is created
+      tag # ensure tag is created  
+      author # ensure author is created
       login(editor)
       visit admin_articles_path
     end
@@ -154,6 +156,9 @@ RSpec.describe 'AdminPolicies', type: :system do
 
   describe '管理者のアクセス権限' do
     before do
+      category # ensure category is created
+      tag # ensure tag is created
+      author # ensure author is created
       login(admin)
       visit admin_articles_path
     end

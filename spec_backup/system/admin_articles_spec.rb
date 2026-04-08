@@ -62,8 +62,8 @@ RSpec.describe 'AdminArticles', type: :system do
       let(:draft_article_with_sentence) { create(:article, :draft, :with_sentence, sentence_body: '基礎編アプリの記事') }
       let(:past_article_with_sentence) { create(:article, :past, :with_sentence, sentence_body: '基礎編アプリの記事') }
       let(:future_article_with_sentence) { create(:article, :future, :with_sentence, sentence_body: '基礎編アプリの記事') }
-      let(:draft_article_with_another_sentence) { create(:article, :draft, :with_sentence, sentence_body: '応用編アプリの記事')}
-      let(:past_article_with_another_sentence) { create(:article, :past, :with_sentence, sentence_body: '応用編アプリの記事')}
+      let(:draft_article_with_another_sentence) { create(:article, :draft, :with_sentence, sentence_body: '応用編アプリの記事') }
+      let(:past_article_with_another_sentence) { create(:article, :past, :with_sentence, sentence_body: '応用編アプリの記事') }
       let(:future_article_with_another_sentence) { create(:article, :future, :with_sentence, sentence_body: '応用編アプリの記事') }
 
       it '著者名で絞り込み検索ができること' do

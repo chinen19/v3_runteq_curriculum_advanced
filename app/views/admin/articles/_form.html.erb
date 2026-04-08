@@ -1,0 +1,21 @@
+<%= form.label :eyecatch, "アイキャッチ画像" %>
+<%= form.file_field :eyecatch %>
+
+<% if @article.eyecatch.attached? %>
+  <%= image_tag @article.eyecatch_url(:thumb), class: 'img-thumbnail' %>
+  <br>
+  <br>
+<% end %>
+
+<%= form.label :eyecatch_width, "アイキャッチ画像の横幅(px)" %>
+<%= form.number_field :eyecatch_width, placeholder: "100" %>
+
+<%= form.label :eyecatch_align, "表示位置" %>
+<div>
+   <% Article.eyecatch_aligns.keys.each do |key| %>
+    <div class="form-check">
+      <%= form.radio_button :eyecatch_align, key, class: 'form-check-input' %>
+      <%= form.label "eyecatch_align_#{key}", Article.eyecatch_aligns_i18n[key], class: 'form-check-label' %>
+    </div>
+  <% end %>
+</div>

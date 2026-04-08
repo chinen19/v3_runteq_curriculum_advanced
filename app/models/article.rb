@@ -39,6 +39,8 @@ class Article < ApplicationRecord
 
   has_one_attached :eye_catch
 
+  enum eyecatch_align: { left: 0, center: 1, right: 2 }
+
   enum state: { draft: 0, published: 1, publish_wait: 2 }
 
   validates :slug, slug_format: true, uniqueness: true, length: { maximum: 255 }, allow_blank: true
@@ -46,6 +48,11 @@ class Article < ApplicationRecord
   validates :description, length: { maximum: 1000 }, allow_blank: true
   validates :state, presence: true
   validates :eye_catch, attachment: { purge: true, content_type: %r{\Aimage/(png|jpeg)\Z}, maximum: 10_485_760 }
+  validates :eyecatch_width, numericality: {
+    greater_than_or_equal_to: 100,
+    less_than_or_equal_to: 700,
+    allow_blank: true
+  }
 
   with_options if: :published? do
     validates :slug, slug_format: true, presence: true, length: { maximum: 255 }
@@ -101,6 +108,12 @@ class Article < ApplicationRecord
     }
   end
 
+  def self.eyecatch_aligns_i18n
+    eyecatch_aligns.keys.index_with do |key|
+      I18n.t("activerecord.enums.article.eyecatch_align.#{key}")
+    end
+  end
+
   def next_article
     @next_article ||= Article.viewable.order(published_at: :asc).find_by('published_at > ?', published_at)
   end
@@ -121,6 +134,7 @@ class Article < ApplicationRecord
 
   def adjust_state
     return if draft?
+
     assign_publish_state
   end
 
@@ -128,6 +142,18 @@ class Article < ApplicationRecord
     return false if published_at.nil?
 
     Time.current >= published_at
+  end
+
+  # 画像を表示する際に指定された幅にリサイズするメソッド
+  def resized_eyecatch
+    # デフォルトの横幅を設定（例: 800px）
+    width = (eyecatch_width.presence || 800)
+
+    # 画像がない場合はnilを返す
+    return nil unless eyecatch.attached?
+
+    # 指定した幅でリサイズ（縦幅はアスペクト比を維持）
+    eyecatch.variant(resize_to_limit: [width, nil]).processed
   end
 
   private

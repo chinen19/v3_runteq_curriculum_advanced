@@ -18,6 +18,5 @@
 
 FactoryBot.define do
   factory :taxonomy do
-    
   end
 end

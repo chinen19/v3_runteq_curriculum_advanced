@@ -1,15 +1,8 @@
-doctype html
-html
-  head
-    meta[charset="utf-8"]
-    meta[name="viewport" content="width=device-width, initial-scale=1.0"]
-    meta[name="robots" content="noindex,nofollow"]
-    title プレビュー
-    = stylesheet_link_tag 'https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.3/css/bootstrap.min.css'
-    = stylesheet_link_tag 'https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.2/gh-fork-ribbon.min.css'
-  body
-    a.github-fork-ribbon[href="" data-ribbon="Preview"] Preview
+- set_meta_tags title: "[Preview]#{@article.title}", og: { image: @article.eye_catch_url(:ogp) }
 
-    section.container.page-content
-      main
-        = render 'shared/article', article: @article
+- content_for 'stylesheets' do
+  = stylesheet_link_tag 'https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.2/gh-fork-ribbon.min.css'
+
+a.github-fork-ribbon[href="" data-ribbon="Preview"] Preview
+
+= render 'shared/article', article: @article

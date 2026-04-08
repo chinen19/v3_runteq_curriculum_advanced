@@ -34,6 +34,15 @@
             = image_tag @article.eye_catch_url(:thumb), class: 'img-thumbnail'
             br
             br
+          
+          .form-group
+            label.control-label 表示位置
+            br
+            = f.collection_radio_buttons :eyecatch_align, [['左寄せ', 'left'], ['中央', 'center'], ['右寄せ', 'right']], :last, :first do |b|
+              .form-check
+                = b.label(class: 'form-check-label') { b.radio_button(class: 'form-check-input') + ' ' + b.text }
+          = f.input :eyecatch_width, placeholder: '100'
+          
           = f.input :description, input_html: { class: 'js-autosize' }
           = f.input :author_id, as: :select2, collection: Author.pluck(:name, :id)
           = f.input :category_id, as: :select2, collection: Category.pluck(:name, :id)

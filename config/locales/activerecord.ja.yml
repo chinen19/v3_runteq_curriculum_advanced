@@ -13,6 +13,8 @@ ja:
         title: 'タイトル'
         slug: 'スラッグ'
       article:
+        eyecatch_align: '表示位置'
+        eyecatch_width: '横幅'
         description: '概要'
         eye_catch: 'アイキャッチ'
         category: 'カテゴリー'
@@ -49,6 +51,10 @@ ja:
           draft: '下書き'
           published: '公開済み'
           publish_wait: '公開待ち'
+        eyecatch_align:
+          left: 左寄せ
+          center: 中央
+          right: 右寄せ
     errors:
       models:
         user:
